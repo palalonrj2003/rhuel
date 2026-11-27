@@ -141,6 +141,7 @@ export function RhuelStorefront() {
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMessage, setAccountMessage] = useState("");
+  const [selectedSize, setSelectedSize] = useState<"S" | "M" | "L" | "XL">("M");
   const [lookHovered, setLookHovered] = useState(false);
   const [lookLocked, setLookLocked] = useState(false);
 
@@ -1594,27 +1595,49 @@ export function RhuelStorefront() {
                     <X aria-hidden="true" />
                   </Button>
                 </div>
-                <h2 id="quick-view-title">{selectedProduct.name}</h2>
-                <p className="quick-view-description">
-                  {selectedProduct.fit} · {selectedProduct.color}
-                </p>
-                <p className="quick-view-detail">
-                  An easy everyday essential, designed for a softer rhythm and a cleaner silhouette.
-                </p>
-                <div className="quick-view-actions">
-                  <Button className="panel-action" onClick={() => addToBag(selectedProduct)}>
-                    ADD TO BAG <ShoppingBag aria-hidden="true" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="quick-view-save"
-                    onClick={() => toggleSaved(selectedProduct.id)}
-                  >
-                    <Heart aria-hidden="true" />
-                    {savedIds.includes(selectedProduct.id) ? "SAVED" : "SAVE FOR LATER"}
-                  </Button>
+                <div className="quick-view-body">
+                  <h2 id="quick-view-title">{selectedProduct.name}</h2>
+                  <p className="quick-view-description">
+                    {selectedProduct.fit} · {selectedProduct.color}
+                  </p>
+                  <p className="quick-view-detail">
+                    An easy everyday essential, designed for a softer rhythm and a cleaner silhouette.
+                  </p>
+                  <div className="quick-view-size-block">
+                    <span className="quick-view-size-label">SELECT SIZE</span>
+                    <div className="quick-view-sizes" role="radiogroup" aria-label="Select size">
+                      {(["S", "M", "L", "XL"] as const).map((size) => (
+                        <Button
+                          key={size}
+                          type="button"
+                          variant="ghost"
+                          role="radio"
+                          aria-checked={selectedSize === size}
+                          className={`quick-view-size ${selectedSize === size ? "quick-view-size--active" : ""}`}
+                          onClick={() => setSelectedSize(size)}
+                        >
+                          {size}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <span className="quick-view-note">SIZES AND CHECKOUT COMING SOON</span>
+                <div className="quick-view-footer">
+                  <div className="quick-view-actions">
+                    <Button className="panel-action" onClick={() => addToBag(selectedProduct)}>
+                      ADD TO BAG · {selectedSize} <ShoppingBag aria-hidden="true" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="quick-view-save"
+                      onClick={() => toggleSaved(selectedProduct.id)}
+                    >
+                      <Heart aria-hidden="true" />
+                      {savedIds.includes(selectedProduct.id) ? "SAVED" : "SAVE FOR LATER"}
+                    </Button>
+                  </div>
+                  <span className="quick-view-note">100% COMBED COTTON · COMPLIMENTARY RETURNS</span>
+                </div>
               </div>
             </section>
           )}
